@@ -10,6 +10,16 @@ undocumented portal endpoints and can break at any time. Runs next to the offici
 - Switch: hot water schedule on/off
 - Number: hot water target temperature (40-60 °C)
 
+## Disclaimer
+
+**Not affiliated with or supported by Weheat. Use at your own risk.** It writes
+settings to your heat pump through undocumented portal endpoints, with your own
+account. Endpoints can change without notice and the integration can break at any
+moment.
+
+If your heat pump misbehaves, disable this before contacting Weheat support, and
+tell them you were using it. No warranty; see `LICENSE`.
+
 ## Install
 
 1. HACS → Custom repositories → add this repo as *Integration*.
