@@ -63,3 +63,11 @@ async def test_unauthorized_settings_start_reauth(hass, entry, login, pump):
     await setup(hass, entry)
     assert entry.state is ConfigEntryState.SETUP_ERROR
     assert any(hass.config_entries.flow.async_progress_by_handler(DOMAIN))
+
+
+async def test_legionella_start_hour_is_the_only_protected_write(hass, entry, login, pump):
+    await setup(hass, entry)
+    entity = "number.weheat_heat_pump_legionella_start_hour"
+    assert hass.states.get(entity).state == "13"
+    await hass.services.async_call("number", "set_value", {"entity_id": entity, "value": 3}, blocking=True)
+    pump.async_set_settings.assert_awaited_with("tok", {"DhwLegionellaStartHour": 3}, allow_protected=True)

@@ -84,10 +84,10 @@ class WeheatControlCoordinator(DataUpdateCoordinator[InstallationSettingsDto]):
         except ApiException as err:
             raise self._api_error(err, UpdateFailed) from err
 
-    async def async_write(self, settings: dict) -> None:
+    async def async_write(self, settings: dict, **options) -> None:
         """Write raw PascalCase settings, then re-read."""
         try:
-            await self.pump.async_set_settings(await self.async_access_token(), settings)
+            await self.pump.async_set_settings(await self.async_access_token(), settings, **options)
         except (ApiException, UpdateFailed) as err:
             raise HomeAssistantError(f"Weheat rejected the change: {err}") from err
         await self.async_request_refresh()
