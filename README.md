@@ -9,6 +9,7 @@ undocumented portal endpoints and can break at any time. Runs next to the offici
 
 - Switch: hot water schedule on/off
 - Number: hot water target temperature (40-60 °C)
+- Number: start hour of the weekly legionella cycle (day and on/off stay as set in Weheat)
 
 ## Disclaimer
 

@@ -35,6 +35,9 @@
     "number": {
       "dhw_target_temperature": {
         "name": "Hot water target temperature"
+      },
+      "dhw_legionella_start_hour": {
+        "name": "Legionella start hour"
       }
     }
   }

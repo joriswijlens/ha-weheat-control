@@ -33,7 +33,7 @@ def login():
 
 @pytest.fixture
 def pump():
-    settings = SimpleNamespace(dhw_target_temperature=50, dhw_schedule_enabled=1)
+    settings = SimpleNamespace(dhw_target_temperature=50, dhw_schedule_enabled=1, dhw_legionella_start_hour=13)
     info = SimpleNamespace(
         installation_id="inst", control_board_id="board", serial_number="SN1"
     )
